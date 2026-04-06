@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnapShift — Stop No-Shows. Secure the Bag.</title>
+<meta name="description" content="The free booking app built for barbers, lash techs, nail artists & more. Automated reminders. Deposit collection. Zero no-shows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0A0A0A;
+  color: #F5F5F0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+:root {
+  --brand: #FF4D00;
+  --brand-dim: #CC3D00;
+  --brand-glow: rgba(255,77,0,0.15);
+  --brand-soft: rgba(255,77,0,0.08);
+  --surface: #111111;
+  --surface2: #181818;
+  --surface3: #222222;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.11);
+  --text: #F5F5F0;
+  --muted: #888880;
+  --muted2: #555550;
+  --success: #22C55E;
+  --danger: #FF3B3B;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 2rem;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+.nav-bolt {
+  width: 32px; height: 32px; background: var(--brand); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 16px rgba(255,77,0,0.4);
+}
+.nav-bolt svg { width: 16px; height: 16px; }
+.nav-name {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+  color: var(--text); letter-spacing: -0.3px;
+}
+.nav-name span { color: var(--brand); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-link {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  padding: 6px 12px; border-radius: 7px; transition: color 0.15s;
+  font-weight: 500;
+}
+.nav-link:hover { color: var(--text); }
+.nav-cta {
+  background: var(--brand); color: white;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+  padding: 9px 18px; border-radius: 9px; text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.2px;
+  box-shadow: 0 0 20px rgba(255,77,0,0.3);
+}
+.nav-cta:hover { background: var(--brand-dim); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,77,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 70%);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--surface); border: 0.5px solid var(--border2);
+  padding: 7px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(34,197,94,0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 0.92;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title .line2 { color: var(--brand); display: block; }
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-sub strong { color: var(--text); font-weight: 500; }
+.hero-actions {
+  display: flex; gap: 12px; align-items: center; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 4rem;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.btn-primary-lg {
+  background: var(--brand); color: white;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+  padding: 15px 32px; border-radius: 12px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.15s;
+  box-shadow: 0 0 40px rgba(255,77,0,0.35), 0 4px 20px rgba(0,0,0,0.3);
+  letter-spacing: 0.2px;
+}
+.btn-primary-lg:hover { background: var(--brand-dim); transform: translateY(-2px); box-shadow: 0 0 50px rgba(255,77,0,0.4), 0 8px 30px rgba(0,0,0,0.4); }
+.btn-ghost-lg {
+  background: transparent; color: var(--muted);
+  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+  padding: 14px 24px; border-radius: 12px; text-decoration: none;
+  border: 0.5px solid var(--border2);
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.15s;
+}
+.btn-ghost-lg:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+/* Social proof strip */
+.social-proof {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.avatars { display: flex; }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--surface);
+  margin-left: -8px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 10px;
+}
+.avatars .avatar:first-child { margin-left: 0; }
+.stars { color: #F59E0B; letter-spacing: -1px; font-size: 12px; }
+
+/* ─── PHONE MOCKUP ─── */
+.mockup-wrap {
+  width: 100%; max-width: 360px; margin: 0 auto;
+  animation: fadeUp 0.8s 0.5s ease both;
+  position: relative;
+}
+.mockup-glow-ring {
+  position: absolute; inset: -30px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,77,0,0.08), transparent 70%);
+  pointer-events: none;
+}
+.phone {
+  background: #0D0D0D;
+  border: 1.5px solid #252525;
+  border-radius: 40px;
+  padding: 16px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.04);
+}
+.phone-notch {
+  width: 90px; height: 28px; background: #0D0D0D;
+  border-radius: 100px; margin: 0 auto 12px;
+  border: 1px solid #1A1A1A;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.notch-cam { width: 10px; height: 10px; background: #1A1A1A; border-radius: 50%; }
+.notch-sensor { width: 28px; height: 5px; background: #1A1A1A; border-radius: 3px; }
+.screen {
+  background: #111; border-radius: 28px; overflow: hidden;
+  padding: 18px 16px; min-height: 520px;
+}
+/* Screen elements */
+.s-topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.s-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:var(--text); }
+.s-logo span { color:var(--brand); }
+.s-pro-tag {
+  font-size:10px; font-weight:700; color:var(--brand);
+  background:var(--brand-soft); padding:3px 9px; border-radius:100px;
+  border: 0.5px solid rgba(255,77,0,0.25); font-family:'Syne',sans-serif;
+}
+.s-greet { font-size:11px; color:var(--muted); margin-bottom:14px; }
+.s-stats { display:flex; gap:8px; margin-bottom:14px; }
+.s-stat {
+  flex:1; background:var(--surface2); border-radius:10px; padding:10px 11px;
+}
+.s-stat-label { font-size:9px; color:var(--muted2); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.s-stat-num { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; line-height:1; }
+.s-section-title { font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:var(--text); margin-bottom:8px; }
+.s-appt {
+  background:var(--surface2); border-radius:10px; padding:10px 12px; margin-bottom:6px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.s-appt-left {}
+.s-appt-name { font-size:12px; font-weight:500; color:var(--text); margin-bottom:2px; }
+.s-appt-detail { font-size:10px; color:var(--muted); }
+.s-appt-right { text-align:right; }
+.s-appt-price { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:var(--success); }
+.s-badge {
+  font-size:9px; font-weight:700; padding:2px 8px; border-radius:100px;
+  font-family:'Syne',sans-serif;
+}
+.s-badge.confirmed { background:rgba(34,197,94,0.12); color:#22C55E; }
+.s-badge.noshow { background:rgba(255,59,59,0.12); color:#FF3B3B; }
+.s-alert {
+  background:rgba(255,59,59,0.08); border:0.5px solid rgba(255,59,59,0.2);
+  border-radius:10px; padding:10px 12px; margin-top:10px;
+}
+.s-alert-text { font-size:10px; color:var(--danger); font-weight:600; line-height:1.5; }
+.s-alert-cta { font-size:10px; color:var(--brand); font-weight:700; margin-top:4px; }
+
+/* ─── STATS TICKER ─── */
+.stats-bar {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 1.5rem 2rem;
+  overflow: hidden;
+}
+.stats-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; gap: 0; align-items: stretch;
+  flex-wrap: wrap;
+}
+.stat-block {
+  flex: 1; min-width: 160px;
+  padding: 0 2rem;
+  border-right: 0.5px solid var(--border);
+  text-align: center;
+}
+.stat-block:first-child { padding-left: 0; }
+.stat-block:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800;
+  color: var(--text); line-height: 1; margin-bottom: 4px;
+}
+.stat-num .brand { color: var(--brand); }
+.stat-label { font-size: 12px; color: var(--muted); }
+
+/* ─── PROBLEM ─── */
+.problem-section {
+  max-width: 1100px; margin: 0 auto;
+  padding: 7rem 2rem;
+}
+.problem-eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--brand);
+  margin-bottom: 1rem;
+}
+.problem-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800; letter-spacing: -1.5px; line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.problem-body {
+  font-size: 17px; color: var(--muted); max-width: 560px;
+  line-height: 1.75; margin-bottom: 3rem;
+}
+.problem-body strong { color: var(--text); font-weight: 500; }
+.pain-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.pain-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.pain-card:hover { border-color: var(--border2); }
+.pain-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--surface2); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 1rem; font-size: 20px;
+}
+.pain-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px;
+  margin-bottom: 0.5rem; color: var(--text);
+}
+.pain-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ─── FEATURES ─── */
+.features-section {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 7rem 2rem;
+}
+.features-inner { max-width: 1100px; margin: 0 auto; }
+.features-header { text-align: center; margin-bottom: 4rem; }
+.features-eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--brand);
+  margin-bottom: 1rem;
+}
+.features-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800; letter-spacing: -1.5px; line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.features-sub { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.65; }
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.feature-card {
+  background: var(--surface2); border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 1.6rem;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,77,0,0.4), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.feature-card:hover { border-color: rgba(255,77,0,0.2); }
+.feature-card:hover::before { opacity: 1; }
+.feature-card.pro-card {
+  border-color: rgba(255,77,0,0.2);
+  background: linear-gradient(135deg, rgba(255,77,0,0.05), var(--surface2));
+}
+.feature-tag {
+  font-size: 10px; font-weight: 700; padding: 3px 10px;
+  border-radius: 100px; display: inline-block; margin-bottom: 1rem;
+  font-family: 'Syne', sans-serif; letter-spacing: 0.5px;
+}
+.feature-tag.free { background: rgba(34,197,94,0.1); color: #22C55E; border: 0.5px solid rgba(34,197,94,0.2); }
+.feature-tag.pro { background: var(--brand-soft); color: var(--brand); border: 0.5px solid rgba(255,77,0,0.25); }
+.feature-icon { font-size: 28px; margin-bottom: 0.75rem; display: block; }
+.feature-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px;
+  margin-bottom: 0.5rem; color: var(--text);
+}
+.feature-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ─── TESTIMONIAL STRIP ─── */
+.testi-section {
+  padding: 7rem 2rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.testi-eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--brand);
+  text-align: center; margin-bottom: 3rem;
+}
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.testi-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 1.5rem;
+}
+.testi-stars { color: #F59E0B; font-size: 14px; margin-bottom: 0.75rem; letter-spacing: 1px; }
+.testi-text { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+}
+.testi-name { font-weight: 600; font-size: 13px; color: var(--text); margin-bottom: 1px; }
+.testi-role { font-size: 11px; color: var(--muted); }
+
+/* ─── PRICING ─── */
+.pricing-section {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 7rem 2rem;
+}
+.pricing-inner { max-width: 780px; margin: 0 auto; }
+.pricing-header { text-align: center; margin-bottom: 3rem; }
+.pricing-eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--brand); margin-bottom: 1rem;
+}
+.pricing-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 0.75rem;
+}
+.pricing-sub { font-size: 15px; color: var(--muted); }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pricing-card {
+  background: var(--surface2); border: 0.5px solid var(--border);
+  border-radius: 20px; padding: 2rem;
+}
+.pricing-card.featured {
+  border-color: rgba(255,77,0,0.3);
+  background: linear-gradient(135deg, rgba(255,77,0,0.07) 0%, var(--surface2) 60%);
+  position: relative;
+}
+.featured-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--brand); color: white;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+  padding: 4px 16px; border-radius: 100px; white-space: nowrap;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 20px rgba(255,77,0,0.4);
+}
+.price-name {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+}
+.price-amount {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 44px;
+  letter-spacing: -2px; line-height: 1; color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.price-period { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; }
+.price-feature {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--muted); padding: 7px 0;
+  border-bottom: 0.5px solid var(--border); line-height: 1.5;
+}
+.price-feature:last-of-type { border-bottom: none; margin-bottom: 1.5rem; }
+.price-feature svg { flex-shrink: 0; margin-top: 2px; }
+.price-btn {
+  display: block; text-align: center; padding: 13px;
+  border-radius: 11px; text-decoration: none;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+  transition: all 0.15s; margin-top: 1.5rem;
+  letter-spacing: 0.2px;
+}
+.price-btn.free-btn {
+  background: var(--surface3); color: var(--text);
+  border: 0.5px solid var(--border2);
+}
+.price-btn.free-btn:hover { background: #2A2A2A; }
+.price-btn.pro-btn {
+  background: var(--brand); color: white;
+  box-shadow: 0 0 30px rgba(255,77,0,0.3);
+}
+.price-btn.pro-btn:hover { background: var(--brand-dim); transform: translateY(-1px); box-shadow: 0 0 40px rgba(255,77,0,0.4); }
+
+/* ─── CTA SECTION ─── */
+.cta-section {
+  padding: 8rem 2rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,77,0,0.1), transparent 70%);
+  pointer-events: none;
+}
+.cta-eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--brand);
+  margin-bottom: 1.25rem;
+}
+.cta-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800; letter-spacing: -2px; line-height: 1.0;
+  margin-bottom: 1.25rem;
+}
+.cta-sub { font-size: 17px; color: var(--muted); max-width: 440px; margin: 0 auto 2.5rem; line-height: 1.65; }
+
+/* Email form */
+.email-form {
+  display: flex; gap: 8px; max-width: 440px; margin: 0 auto 1rem;
+  background: var(--surface); border: 0.5px solid var(--border2);
+  border-radius: 13px; padding: 6px 6px 6px 16px;
+}
+.email-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+}
+.email-input::placeholder { color: var(--muted2); }
+.email-btn {
+  background: var(--brand); color: white;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+  padding: 11px 20px; border-radius: 9px; border: none; cursor: pointer;
+  transition: background 0.15s; white-space: nowrap;
+  box-shadow: 0 0 20px rgba(255,77,0,0.3);
+}
+.email-btn:hover { background: var(--brand-dim); }
+.form-note { font-size: 12px; color: var(--muted2); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  padding: 3rem 2rem;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { display: flex; align-items: center; gap: 9px; }
+.footer-wordmark { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--text); }
+.footer-wordmark span { color: var(--brand); }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-link { font-size: 12px; color: var(--muted2); text-decoration: none; transition: color 0.15s; }
+.footer-link:hover { color: var(--muted); }
+.footer-copy { font-size: 12px; color: var(--muted2); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 700px) {
+  .nav-link { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .phone { border-radius: 30px; }
+  .screen { min-height: auto; }
+  .stat-block { padding: 0 1rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .email-form { flex-direction: column; padding: 10px; }
+  .email-input { padding: 8px 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-bolt">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h8l-1 7 9-11h-8l1-7z" fill="white"/></svg>
+      </div>
+      <span class="nav-name">Snap<span>Shift</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#waitlist" class="nav-cta">Get Early Access →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Now in beta — Miami, FL
+  </div>
+
+  <h1 class="hero-title">
+    Stop no-shows.<br>
+    <span class="line2">Secure the bag.</span>
+  </h1>
+
+  <p class="hero-sub">
+    The <strong>free booking app</strong> built for barbers, lash techs, nail artists & tattoo studios.
+    Automated reminders. Deposit protection. Live in 5 minutes.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#waitlist" class="btn-primary-lg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M13 3L4 14h8l-1 7 9-11h-8l1-7z"/></svg>
+      Get Early Access — Free
+    </a>
+    <a href="#features" class="btn-ghost-lg">
+      See how it works ↓
+    </a>
+  </div>
+
+  <div class="social-proof">
+    <div class="avatars">
+      <div class="avatar" style="background:#1A2A1A; color:#22C55E;">MT</div>
+      <div class="avatar" style="background:#2A1A1A; color:#FF4D00;">DR</div>
+      <div class="avatar" style="background:#1A1A2A; color:#3B82F6;">AL</div>
+      <div class="avatar" style="background:#2A2A1A; color:#F59E0B;">CB</div>
+    </div>
+    <span class="stars">★★★★★</span>
+    <span>Loved by 50+ beta businesses</span>
+  </div>
+
+  <!-- Phone mockup -->
+  <div style="width:100%; max-width:300px; margin:3rem auto 0; animation: fadeUp 0.8s 0.5s ease both;">
+    <div class="phone">
+      <div class="phone-notch">
+        <div class="notch-sensor"></div>
+        <div class="notch-cam"></div>
+      </div>
+      <div class="screen">
+        <div class="s-topbar">
+          <div class="s-logo">Snap<span>Shift</span></div>
+          <div class="s-pro-tag">PRO</div>
+        </div>
+        <div class="s-greet">Good morning, Fresh Cutz 👋</div>
+        <div class="s-stats">
+          <div class="s-stat">
+            <div class="s-stat-label">Revenue</div>
+            <div class="s-stat-num" style="color:#22C55E">$425</div>
+          </div>
+          <div class="s-stat">
+            <div class="s-stat-label">Booked</div>
+            <div class="s-stat-num" style="color:#F5F5F0">7</div>
+          </div>
+          <div class="s-stat">
+            <div class="s-stat-label">No-shows</div>
+            <div class="s-stat-num" style="color:#FF3B3B">0</div>
+          </div>
+        </div>
+        <div class="s-section-title">Today</div>
+        <div class="s-appt">
+          <div class="s-appt-left">
+            <div class="s-appt-name">Marcus T.</div>
+            <div class="s-appt-detail">Fade · 9:00 AM</div>
+          </div>
+          <div class="s-appt-right">
+            <div class="s-appt-price">$45</div>
+            <div class="s-badge confirmed">Confirmed</div>
+          </div>
+        </div>
+        <div class="s-appt">
+          <div class="s-appt-left">
+            <div class="s-appt-name">Destiny R.</div>
+            <div class="s-appt-detail">Lashes · 10:30 AM</div>
+          </div>
+          <div class="s-appt-right">
+            <div class="s-appt-price">$120</div>
+            <div class="s-badge confirmed">Confirmed</div>
+          </div>
+        </div>
+        <div class="s-appt">
+          <div class="s-appt-left">
+            <div class="s-appt-name">Aaliyah M.</div>
+            <div class="s-appt-detail">Nails · 12:00 PM</div>
+          </div>
+          <div class="s-appt-right">
+            <div class="s-appt-price">$75</div>
+            <div class="s-badge confirmed">Confirmed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-block">
+      <div class="stat-num"><span class="brand">33M</span>+</div>
+      <div class="stat-label">Service businesses in the US</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><span class="brand">28</span>%</div>
+      <div class="stat-label">Average no-show rate</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><span class="brand">$300</span>+</div>
+      <div class="stat-label">Saved per month on Pro</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><span class="brand">5</span> min</div>
+      <div class="stat-label">Setup to live booking link</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <p class="problem-eyebrow reveal">The Problem</p>
+  <h2 class="problem-title reveal">You're losing<br>money every week.</h2>
+  <p class="problem-body reveal">
+    A no-show isn't just a missed appointment. It's <strong>a blocked chair, a lost hour, and money you'll never get back.</strong>
+    The average service business loses $300+ per month to no-shows alone — and the tools built to fix it cost more than the problem.
+  </p>
+  <div class="pain-cards">
+    <div class="pain-card reveal">
+      <div class="pain-icon">👻</div>
+      <div class="pain-title">Ghost bookings</div>
+      <div class="pain-body">They DM'd to book. They never showed. You held the slot. Your chair sat empty. No deposit. No recourse.</div>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">📱</div>
+      <div class="pain-title">Manual reminder hell</div>
+      <div class="pain-body">You're spending 20-30 minutes every night texting clients one by one. That's not a business — that's a second job.</div>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">💸</div>
+      <div class="pain-title">Tools that cost too much</div>
+      <div class="pain-body">Vagaro starts at $30/mo and takes a full day to set up. You're a solo barber, not a spa director.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-inner">
+    <div class="features-header">
+      <p class="features-eyebrow reveal">What You Get</p>
+      <h2 class="features-title reveal">Everything you need.<br>Nothing you don't.</h2>
+      <p class="features-sub reveal">Built for the culture. Works from your phone. No training required.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-tag free">Free</span>
+        <span class="feature-icon">🔗</span>
+        <div class="feature-title">Booking link in 5 min</div>
+        <div class="feature-desc">Get a shareable link that lives in your IG bio. Clients pick a service, pick a time, enter their number — done. No app download needed on their end.</div>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag free">Free</span>
+        <span class="feature-icon">📲</span>
+        <div class="feature-title">Automatic SMS reminders</div>
+        <div class="feature-desc">Every client gets a text 24h and 1h before their appointment. You stop chasing. No-shows drop immediately. This feature alone pays for itself.</div>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag free">Free</span>
+        <span class="feature-icon">📅</span>
+        <div class="feature-title">Dashboard that makes sense</div>
+        <div class="feature-desc">See your day at a glance. Who's confirmed, who's pending, what you're making. Scannable in 10 seconds. Built for mobile first.</div>
+      </div>
+      <div class="feature-card pro-card reveal">
+        <span class="feature-tag pro">Pro — $29/mo</span>
+        <span class="feature-icon">💳</span>
+        <div class="feature-title">Deposit collection</div>
+        <div class="feature-desc">Require $10–$50 upfront to hold any slot. Ghost bookings become impossible. One prevented no-show covers your entire monthly cost.</div>
+      </div>
+      <div class="feature-card pro-card reveal">
+        <span class="feature-tag pro">Pro — $29/mo</span>
+        <span class="feature-icon">🤖</span>
+        <div class="feature-title">AI waitlist fill</div>
+        <div class="feature-desc">Cancellation? SnapShift automatically texts your waitlist and fills the slot in minutes — without you lifting a finger.</div>
+      </div>
+      <div class="feature-card pro-card reveal">
+        <span class="feature-tag pro">Pro — $29/mo</span>
+        <span class="feature-icon">📊</span>
+        <div class="feature-title">Revenue analytics</div>
+        <div class="feature-desc">See your busiest days, track your no-show cost over time, and get a real number on what your month is looking like. Built for owners who move on data.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <p class="testi-eyebrow reveal">Real Talk</p>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I had zero no-shows my first week using it. My booking link is literally in my bio and clients book themselves. I don't chase anyone anymore."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#1A2A1A; color:#22C55E;">MT</div>
+        <div>
+          <div class="testi-name">Marcus T.</div>
+          <div class="testi-role">Barbershop owner, Miami</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The deposit feature is everything. Nobody's ghosting me now. They paid to hold the slot — they're showing up. Made back the $29 in the first week."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#2A1A2A; color:#FF4D00;">DR</div>
+        <div>
+          <div class="testi-name">Destiny R.</div>
+          <div class="testi-role">Lash tech, Miami</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was on Vagaro paying $90 a month and half the features confused me. SnapShift took me 4 minutes to set up and my clients actually use the booking page."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#1A1A2A; color:#3B82F6;">AM</div>
+        <div>
+          <div class="testi-name">Aaliyah M.</div>
+          <div class="testi-role">Nail studio, Hialeah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <p class="pricing-eyebrow reveal">Simple Pricing</p>
+      <h2 class="pricing-title reveal">Free forever.<br>Pro when you're ready.</h2>
+      <p class="pricing-sub reveal">No contracts. No setup fees. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Free -->
+      <div class="pricing-card reveal">
+        <div class="price-name">Free</div>
+        <div class="price-amount">$0</div>
+        <div class="price-period">forever</div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Shareable booking link
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Up to 50 appointments/month
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Automated SMS reminders
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Basic dashboard
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555550" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span style="color:var(--muted2)">Deposit collection</span>
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555550" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span style="color:var(--muted2)">AI waitlist fill</span>
+        </div>
+        <a href="#waitlist" class="price-btn free-btn">Get started free →</a>
+      </div>
+      <!-- Pro -->
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-name" style="color:var(--brand)">Pro</div>
+        <div class="price-amount" style="color:var(--brand)">$29</div>
+        <div class="price-period">/month · cancel anytime</div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Everything in Free
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Unlimited bookings
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Deposit collection (Stripe)
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          AI waitlist auto-fill
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Team scheduling (up to 6 staff)
+        </div>
+        <div class="price-feature">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Revenue analytics + no ads
+        </div>
+        <a href="#waitlist" class="price-btn pro-btn">Start Pro — $29/mo ✦</a>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:13px; color:var(--muted2); margin-top:1.5rem;">Pro pays for itself the moment you prevent one no-show.</p>
+  </div>
+</section>
+
+<!-- CTA / WAITLIST -->
+<section class="cta-section" id="waitlist">
+  <div class="cta-glow"></div>
+  <p class="cta-eyebrow reveal">Early Access</p>
+  <h2 class="cta-title reveal">Your chair.<br>Your rules.</h2>
+  <p class="cta-sub reveal">Join the waitlist. Be first in Miami to eliminate no-shows and get a free booking link for your IG bio.</p>
+  <div class="email-form reveal">
+    <input class="email-input" type="email" placeholder="your@email.com" />
+    <button class="email-btn" onclick="handleSubmit(this)">Get Early Access →</button>
+  </div>
+  <p class="form-note reveal">Free forever. No card required. Launch coming soon.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="nav-bolt" style="width:26px;height:26px;border-radius:6px;">
+        <svg viewBox="0 0 24 24" fill="none" style="width:13px;height:13px;"><path d="M13 3L4 14h8l-1 7 9-11h-8l1-7z" fill="white"/></svg>
+      </div>
+      <span class="footer-wordmark">Snap<span>Shift</span></span>
+    </div>
+    <div class="footer-links">
+      <a href="#features" class="footer-link">Features</a>
+      <a href="#pricing" class="footer-link">Pricing</a>
+      <a href="#" class="footer-link">Privacy</a>
+      <a href="#" class="footer-link">Terms</a>
+    </div>
+    <p class="footer-copy">© 2026 SnapShift. Built for the culture.</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Form submit
+function handleSubmit(btn) {
+  const input = btn.previousElementSibling;
+  if (!input.value || !input.value.includes('@')) {
+    input.style.color = '#FF3B3B';
+    input.placeholder = 'Enter a valid email';
+    setTimeout(() => { input.style.color = ''; input.placeholder = 'your@email.com'; }, 2000);
+    return;
+  }
+  btn.textContent = '✓ You\'re on the list!';
+  btn.style.background = '#22C55E';
+  btn.style.boxShadow = '0 0 20px rgba(34,197,94,0.3)';
+  input.value = '';
+  input.placeholder = 'We\'ll be in touch soon';
+}
+</script>
+</body>
+</html>
